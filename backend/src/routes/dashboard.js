@@ -69,13 +69,15 @@ const versionsWithScores = versions.map((v) => ({
   score: scoreByVersion.get(v._id.toString()) ?? null,
 }));
 
-latestResume = {
-  _id: latestResumeMeta._id,
-  title: latestResumeMeta.title,
-  latestVersionNumber: latestResumeMeta.latestVersionNumber,
-  updatedAt: latestResumeMeta.updatedAt,
-  currentVersionId: latestResumeMeta.currentVersionId,
-};
+    if (latestResumeMeta) {
+      latestResume = {
+        _id: latestResumeMeta._id,
+        title: latestResumeMeta.title,
+        latestVersionNumber: latestResumeMeta.latestVersionNumber,
+        updatedAt: latestResumeMeta.updatedAt,
+        currentVersionId: latestResumeMeta.currentVersionId,
+      };
+    }
 
 scoreSeries = versionsWithScores
   .filter((v) => v.score != null)
